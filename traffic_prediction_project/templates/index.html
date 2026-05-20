@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Traffic Prediction</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🚦 Smart Traffic Congestion Prediction</h1>
+
+        <form action="/predict" method="POST">
+
+            <label>Vehicle Count</label>
+            <input type="number" name="vehicles" placeholder="Enter vehicle count" required>
+
+            <label>Time of Day</label>
+            <select name="time">
+                <option>Morning</option>
+                <option>Afternoon</option>
+                <option>Evening</option>
+                <option>Night</option>
+            </select>
+
+            <label>Weather Condition</label>
+            <select name="weather">
+                <option>Clear</option>
+                <option>Rainy</option>
+                <option>Cloudy</option>
+            </select>
+
+            <button type="submit">
+                Predict Traffic
+            </button>
+
+        </form>
+
+        <h2>{{ prediction_text }}</h2>
+
+    </div>
+
+</body>
+</html>
